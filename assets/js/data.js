@@ -9,9 +9,9 @@ const MAG_DATA = {
     name: "Mohamed Adam Ghorbel", initials: "MAG",
     role: "Data Engineering Student & Graphic Designer",
     location: "Sfax, Tunisia", availability: "Open to internships & remote work",
-    email: "mohamedadamghorbel@gmail.com",
+    email: "adam.ghorbel510@gmail.com",
     socials: [
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/mohamed-adam-ghorbel-768808326/", icon: "↗" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/mohamed-adam-ghorbel/", icon: "↗" },
       { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61583802896687", icon: "↗" },
       { label: "Github", url: "https://github.com/ademghorbel/", icon: "↗" },
     ],
@@ -51,7 +51,7 @@ const MAG_DATA = {
       company: "OliveSoft", role: "AI Automation Intern", type: "Internship", statusColor: "blue",
       date: "Jun 2026 – Aug 2026",
       logo: "assets/images/logos/OliveSoft.webp",
-      description: "Automating the daily monitoring process for Boomi and Make integration flows using n8n. Retrieves execution logs via APIs, cross-references them with SFTP server files, and detects anomalies such as failures, delays, and missing files. Includes automated daily report generation sent via Outlook and full solution documentation.",
+      description: "Built a daily n8n monitoring automation covering 22 Boomi integration flows for a live client, cutting manual review by up to two hours per day. Pulled 27,897 execution records across 34 processes through the Boomi API, and traced recurring failures to three processes hitting one shared SFTP host in the same second. Automatic HTML/PDF reports validated against six ground-truth checks.",
       stack: ["n8n", "Boomi", "Make", "REST APIs", "SFTP", "Outlook", "Workflow Automation", "Integration Monitoring"]
     },
     {
@@ -136,7 +136,7 @@ const MAG_DATA = {
     {
       id: "docagent", title: "DocAgent", subtitle: "Agentic Multimodal RAG for Technical Manuals",
       client: "Personal Project", period: "Oct 2026 – Nov 2026", category: "AI Engineering", color: "orange",
-      description: "When a machine raises an alert, DocAgent reads the equipment's manuals (text, tables and diagrams) and returns a sourced diagnosis with links to the exact pages, on open-weight models (Qwen2.5-VL-7B, 4-bit). Benchmarked against text RAG, direct VLM and ColQwen page-image RAG on 184 questions: +8.7 points over the best baseline on long single documents, 91% on in-house drive-manual questions, and 21 of 23 unanswerable questions correctly refused.",
+      description: "When a machine raises an alert, DocAgent reads the equipment's manuals (text, tables and diagrams) and returns a sourced diagnosis with links to the exact pages, on open-weight models (Qwen2.5-VL-7B, 4-bit). Benchmarked against text RAG, direct VLM and ColQwen page-image RAG on 184 questions: +8.7 points over the best baseline on long single documents, 88% on in-house drive-manual questions, and 21 of 23 unanswerable questions correctly refused.",
       tags: ["LangGraph", "ColQwen", "Qwen2.5-VL", "FAISS", "Gradio", "Python"],
       github: "https://github.com/ademghorbel/DocAgent"
     },
@@ -144,14 +144,14 @@ const MAG_DATA = {
       id: "smart-manager", title: "Smart Manager", subtitle: "Industrial Data Lakehouse Platform",
       client: "MOMSoft · End of Year Project (PFA)", period: "Nov 2025 – Apr 2026", category: "Data Engineering", color: "blue",
       logo: "assets/images/logos/Momsoft.webp",
-      description: "Designed a Medallion Data Lakehouse (Bronze/Silver/Gold) integrating heterogeneous industrial sources: IoT, PLCs, ERP, HR. Implemented Data Vault 2.0 (Hubs, Links, Satellites) for full temporal traceability and auditability.",
+      description: "Designed a Medallion Data Lakehouse (Bronze/Silver/Gold) integrating heterogeneous industrial sources: IoT, PLCs, ERP, HR. Implemented Data Vault 2.0 (Hubs, Links, Satellites) for full temporal traceability and auditability. The proof of concept went into production in 2026 with several industrial clients.",
       tags: ["Data Vault 2.0", "ETL", "Data Lakehouse", "SQL", "Python", "Figma"]
     },
     {
       id: "voltwise", title: "Voltwise", subtitle: "Photovoltaic Energy Prediction",
       client: "IEEE TSYP 13 · PES & YP & Spectra Challenge", period: "Oct 2025 – Dec 2025", category: "Machine Learning", color: "orange",
       logo: "assets/images/logos/voltwise.webp",
-      description: "Built a supervised XGBoost model forecasting solar energy output. Integrated a live weather API and benchmarked expected vs real energy production with a Streamlit dashboard.",
+      description: "Trained an XGBoost model forecasting solar output from live weather API data (R² = 0.77, MAE = 0.26 kW). Added an LLM agent turning forecasts into CHARGE, DISCHARGE or MAINTAIN decisions, with a Streamlit dashboard. Ranked 4th at the IEEE TSYP 13 technical challenge.",
       tags: ["Python", "Machine Learning", "XGBoost", "Streamlit", "API Integration"],
       github: "https://github.com/ademghorbel/VoltWise"
     },
