@@ -128,6 +128,7 @@
       <div class="showreel-wrap card-tilt" data-reveal
            onclick="openHomeVideoModal('https://www.youtube.com/embed/1L4YNHufp4s?autoplay=1&rel=0', 'MAG · Promotional Showreel 2026')"
            style="cursor:pointer">
+        <img class="showreel-thumb" src="assets/images/work/showreel-2026.webp" alt="" loading="lazy">
         <div class="showreel-play">▶</div>
         <span class="showreel-label">MAG · Promotional Showreel 2026</span>
         <span class="showreel-corner">Motion · Identity · Events</span>
@@ -150,6 +151,12 @@
         <!-- Populated by JS below -->
       </div>
     </div>
+  </section>
+
+  <!-- ── THE CREW (hidden until MAG_DATA.crew has photos) ── -->
+  <section id="crew-section" class="crew-section" hidden>
+    <div class="crew-rows"></div>
+    <h2 class="crew-title">The Crew.</h2>
   </section>
 
   <!-- ── EVENT LOGOS SECTION ──────────────────────────── -->
@@ -200,6 +207,11 @@
   <script src="assets/js/animations.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/aurora.js"></script>
+  <!-- ═══ CREW LIGHTBOX ═══ -->
+  <dialog id="crewLightbox" class="crew-lightbox" aria-label="Photo">
+    <img src="data:," alt="">
+    <button type="button" aria-label="Close photo">✕</button>
+  </dialog>
   <!-- ═══ VIDEO MODAL ═══ -->
   <div id="homeVideoModal" style="display:none;position:fixed;inset:0;z-index:9999" onclick="closeHomeVideoModal(event)">
     <div style="position:absolute;inset:0;background:rgba(10,10,10,0.96);backdrop-filter:blur(10px)"></div>

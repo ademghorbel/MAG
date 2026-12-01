@@ -139,8 +139,31 @@ const MAG_Controller = {
           </div>
         </div>
       `).join("");
-      html += `<a href="videos.html" class="h-scroll-card card-hover artwork" style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card-bg);text-decoration:none;"><h3 style="margin-bottom:8px;">Show more</h3><p style="color:var(--muted);font-size:14px;">View all video projects →</p></a>`;
+      html += `<a href="videos.html" class="h-scroll-card card-hover artwork" style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card-bg);color:var(--text);text-decoration:none;"><h3 style="margin-bottom:8px;">Show more</h3><p style="color:var(--muted);font-size:14px;">View all video projects →</p></a>`;
       hscrollTrack.innerHTML = html;
+    }
+
+    const crewEl = document.getElementById("crew-section");
+    const crew = MAG_DATA.crew || [];
+    if (crewEl && crew.length) {
+      const photo = (p, copy) => `<button type="button" class="crew-photo" data-src="${p.src}" data-alt="${p.alt}"${copy ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="View photo: ${p.alt}"`}><img src="${p.src}" alt="${copy ? "" : p.alt}" loading="lazy"></button>`;
+      crewEl.querySelector(".crew-rows").innerHTML = [0, 1, 2].map(r => {
+        const row = crew.filter((_, i) => i % 3 === r);
+        if (!row.length) return "";
+        const reps = Math.max(1, Math.ceil(8 / row.length));   // one half of the loop is always wider than the screen
+        const half = n => Array.from({ length: reps }, (_, k) => row.map(p => photo(p, n || k > 0)).join("")).join("");
+        return `<div class="crew-row"><div class="crew-track">${half(0)}${half(1)}</div></div>`;
+      }).join("");
+      crewEl.hidden = false;
+      const box = document.getElementById("crewLightbox");
+      crewEl.addEventListener("click", e => {
+        const b = e.target.closest(".crew-photo");
+        if (!b) return;
+        const img = box.querySelector("img");
+        img.src = b.dataset.src; img.alt = b.dataset.alt;
+        box.showModal();
+      });
+      box.addEventListener("click", () => box.close());
     }
 
     const logosGrid = document.getElementById("event-logos-grid");

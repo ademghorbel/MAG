@@ -1262,6 +1262,12 @@ nav.nav--floating { height: 54px !important; }
   font-family: var(--font-mono); font-size: 9px;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
 }
+.showreel-thumb { position: absolute; top: 0; left: 0; width: 100%; height: 134%; object-fit: cover; }
+.showreel-wrap .showreel-label, .showreel-wrap .showreel-corner { z-index: 1; color: rgba(255,255,255,0.9); text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+@media (max-width: 700px) {
+  .showreel-wrap { aspect-ratio: 16/9.6; }
+  .showreel-play { width: 44px; height: 44px; font-size: 16px; margin-bottom: 24px; box-shadow: 0 0 0 6px oklch(0.62 0.21 255 / 0.12); }
+}
 /* Diagonal grid texture in showreel */
 .showreel-wrap::after {
   content: '';
@@ -1270,8 +1276,30 @@ nav.nav--floating { height: 54px !important; }
     45deg, var(--hairline) 0px, var(--hairline) 0.5px,
     transparent 0.5px, transparent 24px
   );
-  opacity: 0.4;
+  opacity: 0.1;
 }
+
+/* ═══════════════════════════════
+   THE CREW (group photos)
+═══════════════════════════════ */
+.crew-section { padding: 0 0 96px; overflow: hidden; }
+.crew-section[hidden] { display: none; }
+.crew-rows { display: grid; gap: 14px; }
+.crew-track { display: flex; width: max-content; animation: crew-move 70s linear infinite; }
+.crew-row:nth-child(2) .crew-track { animation-direction: reverse; animation-duration: 90s; }
+.crew-row:nth-child(3) .crew-track { animation-duration: 110s; }
+.crew-row:hover .crew-track, .crew-row:focus-within .crew-track { animation-play-state: paused; }
+.crew-photo { flex: none; width: clamp(180px, 22vw, 320px); aspect-ratio: 3/2; margin-right: 14px; padding: 0; border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); cursor: zoom-in; transition: box-shadow 0.3s, border-color 0.3s; }
+.crew-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.crew-photo:hover, .crew-photo:focus-visible { border-color: var(--blue); box-shadow: 0 0 32px oklch(0.62 0.21 255 / 0.45); outline: none; }
+.crew-title { position: absolute; inset: 0 0 96px; display: grid; place-items: center; font-size: clamp(56px, 13vw, 200px); color: #fff; text-shadow: 0 4px 40px rgba(0,0,0,0.75); pointer-events: none; }
+.crew-lightbox { margin: auto; padding: 0; border: 0; background: none; max-width: 92vw; max-height: 92vh; cursor: zoom-out; }
+.crew-lightbox::backdrop { background: rgba(10,10,10,0.94); }
+.crew-lightbox img { display: block; max-width: 92vw; max-height: 88vh; border-radius: var(--radius-md); }
+.crew-lightbox button { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,0,0,0.6); color: #fff; font-size: 18px; cursor: pointer; }
+@keyframes crew-move { to { transform: translateX(-50%); } }
+@media (max-width: 700px) { .crew-row:nth-child(3) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .crew-track { animation: none; } .crew-row { overflow-x: auto; } }
 
 /* ═══════════════════════════════
    MARQUEE "CURRENTLY" STRIP
