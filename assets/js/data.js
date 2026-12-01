@@ -476,7 +476,15 @@ const MAG_DATA = {
 
   // Group photos band on the home page. Hidden while this list is empty.
   // One entry per photo: { src: "assets/images/crew/name.webp", alt: "CSTAM 3.0 media team" }
-  crew: [],
+  crew: [
+    { src: "assets/images/crew/opening-ceremony-2026.webp", alt: "IEEE ENET'Com Opening Ceremony 2026 group photo" },
+    { src: "assets/images/crew/ieee-day.webp", alt: "Happy IEEE Day group photo" },
+    { src: "assets/images/crew/electrospark.webp", alt: "ElectroSpark group photo" },
+    { src: "assets/images/crew/teams-build-dreams.webp", alt: "Teams Build Dreams group photo" },
+    { src: "assets/images/crew/sb-birthday-13.webp", alt: "IEEE ENET'Com 13 Years of Legacy group photo" },
+    { src: "assets/images/crew/education-week.webp", alt: "IEEE Education Week group photo" },
+    { src: "assets/images/crew/ies-day.webp", alt: "IEEE IES Day group photo" },
+  ],
 
   videos: [
     { url: "https://drive.google.com/file/d/1mxPif_JIER49Oa265Fdnqmo6K0nmuaVI/preview", thumb: "https://drive.google.com/thumbnail?id=1mxPif_JIER49Oa265Fdnqmo6K0nmuaVI&sz=w640", title: "IEEE PES TGM 8.0", client: "Event Proposal", tags: ["Proposal", "Motion Design"] },
