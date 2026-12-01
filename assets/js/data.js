@@ -474,7 +474,7 @@ const MAG_DATA = {
     { image: "assets/images/artworks/WiePink Infosession.webp", title: "WiePink Infosession", year: "IEEE WIE ENET'Com SAG" }
   ],
 
-  // "The Crew" band on the home page. Hidden while this list is empty.
+  // Group photos band on the home page. Hidden while this list is empty.
   // One entry per photo: { src: "assets/images/crew/name.webp", alt: "CSTAM 3.0 media team" }
   crew: [],
 
