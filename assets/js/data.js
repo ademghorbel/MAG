@@ -134,6 +134,25 @@ const MAG_DATA = {
 
   techProjects: [
     {
+      id: "bitcoin-gml", title: "Bitcoin GML", subtitle: "Illicit Transaction Detection with Graph ML",
+      client: "Academic Project · ENET'Com Sfax · Team of two", period: "Nov 2026 to Dec 2026", category: "Graph ML", color: "blue",
+      description: "Classifying illicit transactions on the Elliptic dataset (203,769 Bitcoin transactions, 49 time steps) with a strict time split: learn on the past, test on the future. Compared centralities, DeepWalk and node2vec, GCN, GraphSAGE and GAT, hybrids and label propagation. A Random Forest on neighbour-averaged features reaches an illicit F1 of 0.827, against 0.690 for the best GNN. Includes a study of the drop after a dark market shutdown and an interactive 3D view of the graph.",
+      tags: ["PyTorch Geometric", "NetworkX", "scikit-learn", "Three.js", "Python"]
+    },
+    {
+      id: "fall-detection", title: "Fall Detection", subtitle: "Skeleton-Based Detection from Video",
+      client: "Academic Project · ENET'Com Sfax · Team of two", period: "Nov 2026", category: "Computer Vision", color: "orange",
+      description: "Detecting falls from MediaPipe skeletons. The team's final LSTM model, trained on 330 videos from three datasets, reaches 92% video accuracy: 143 of 159 falls caught in time, 13 false alarms on 171 daily activity videos. My part includes the rule-based baseline and the live version, which adds person tracking, a 3D posture check and a rotated-image retry around the model without retraining it.",
+      tags: ["MediaPipe", "PyTorch", "LSTM", "OpenCV", "Python"],
+      github: "https://github.com/MahranAmor/UR-Fall-Detection"
+    },
+    {
+      id: "talentmatch-ai", title: "TalentMatch AI", subtitle: "Recruitment Copilot (in progress)",
+      client: "Academic Project · ENET'Com Sfax · Team of two", period: "Nov 2026 to present", category: "AI Engineering", color: "blue",
+      description: "A two-sided recruitment copilot, in progress. Done so far: the benchmark for the CV profiler, which extracts skills and links them to the ESCO taxonomy. On the SkillSpan test set, JobBERT (loose F1 0.798 over 3 seeds) matches DeBERTa-v3 (0.800) with a steadier score and a shorter training time.",
+      tags: ["NLP", "Transformers", "ESCO", "Python"]
+    },
+    {
       id: "docagent", title: "DocAgent", subtitle: "Agentic Multimodal RAG for Technical Manuals",
       client: "Personal Project", period: "Oct 2026 – Nov 2026", category: "AI Engineering", color: "orange",
       description: "When a machine raises an alert, DocAgent reads the equipment's manuals (text, tables and diagrams) and returns a sourced diagnosis with links to the exact pages, on open-weight models (Qwen2.5-VL-7B, 4-bit). Benchmarked against text RAG, direct VLM and ColQwen page-image RAG on 184 questions: +8.7 points over the best baseline on long single documents, 88% on in-house drive-manual questions, and 21 of 23 unanswerable questions correctly refused.",
@@ -289,10 +308,12 @@ const MAG_DATA = {
         "CSTAM 3.0, the Computer Society Tunisian Annual Meeting (3rd Edition), is a premier technical conference bridging the gap between academia and industry for engineering students.",
         "I spearheaded the comprehensive media and visual communication strategy, crafting an identity that resonated with both students and corporate sponsors.",
         "My contributions spanned promotional graphics, social media asset packages, and physical event branding materials.",
+        "For the event itself I also made the LED stage screens, the animated Linko and Linka totems, and the participant, organizer, speaker and guest badges.",
       ],
       details: {
         event: "IEEE Computer Society Tunisian Annual Meeting · CSTAM 3.0", edition: "3rd Edition",
-        role: "Media & Communication Design", organisation: "IEEE CS ENET'Com SBC", type: "Volunteering · Media Design"
+        role: "Media & Communication Design", organisation: "IEEE CS ENET'Com SBC", type: "Volunteering · Media Design",
+        date: "November 14 and 15, 2026"
       }
     },
     {
@@ -452,6 +473,10 @@ const MAG_DATA = {
     { image: "assets/images/artworks/WiePink Teaser.webp", title: "Get Ready for WiePink", year: "IEEE WIE ENET'Com SAG" },
     { image: "assets/images/artworks/WiePink Infosession.webp", title: "WiePink Infosession", year: "IEEE WIE ENET'Com SAG" }
   ],
+
+  // "The Crew" band on the home page. Hidden while this list is empty.
+  // One entry per photo: { src: "assets/images/crew/name.webp", alt: "CSTAM 3.0 media team" }
+  crew: [],
 
   videos: [
     { url: "https://drive.google.com/file/d/1mxPif_JIER49Oa265Fdnqmo6K0nmuaVI/preview", thumb: "https://drive.google.com/thumbnail?id=1mxPif_JIER49Oa265Fdnqmo6K0nmuaVI&sz=w640", title: "IEEE PES TGM 8.0", client: "Event Proposal", tags: ["Proposal", "Motion Design"] },
