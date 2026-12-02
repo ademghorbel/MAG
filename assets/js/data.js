@@ -154,8 +154,8 @@ const MAG_DATA = {
     },
     {
       id: "docagent", title: "DocAgent", subtitle: "Agentic Multimodal RAG for Technical Manuals",
-      client: "Personal Project", period: "Oct 2026 – Nov 2026", category: "AI Engineering", color: "orange",
-      description: "When a machine raises an alert, DocAgent reads the equipment's manuals (text, tables and diagrams) and returns a sourced diagnosis with links to the exact pages, on open-weight models (Qwen2.5-VL-7B, 4-bit). Benchmarked against text RAG, direct VLM and ColQwen page-image RAG on 184 questions: +8.7 points over the best baseline on long single documents, 88% on in-house drive-manual questions, and 21 of 23 unanswerable questions correctly refused.",
+      client: "Personal Project", period: "Oct 2026 – Dec 2026", category: "AI Engineering", color: "orange",
+      description: "When a machine raises an alert, DocAgent reads the equipment's manuals (text, tables and diagrams) and returns a sourced diagnosis with links to the exact pages, on open-weight models (Qwen2.5-VL-7B, 4-bit). Benchmarked against text RAG, direct VLM and ColQwen page-image RAG on 184 questions: 63.6% vs 59.2% for the best baseline, 78% on whole-corpus search over 27 manuals and 88% on in-house drive-manual questions. The demo answers known fault codes instantly from a 346-code catalog built from the manuals' fault tables.",
       tags: ["LangGraph", "ColQwen", "Qwen2.5-VL", "FAISS", "Gradio", "Python"],
       github: "https://github.com/ademghorbel/DocAgent"
     },
