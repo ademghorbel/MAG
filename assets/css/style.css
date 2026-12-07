@@ -1408,23 +1408,6 @@ nav.nav--floating { height: 54px !important; }
    Directional inset glow — z-index:1 + mix-blend-mode avoids overflow-clip issues
 ═══════════════════════════════ */
 
-/* ═══════════════════════════════
-   AURORA BACKGROUND
-═══════════════════════════════ */
-.aurora-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.aurora-bg canvas {
-  position: absolute;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
-  opacity: 0.65;
-}
 
 /* ── Theme toggle ── */
 .nav-end{display:flex;align-items:center;gap:12px}
@@ -1472,14 +1455,17 @@ html, body { overflow-x: clip; }
 /* ═══════════════════════════════
    HERO PHOTO + STATS (2026-12)
 ═══════════════════════════════ */
-.hero-photo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 62%;opacity:.3;filter:saturate(.6) blur(2px);transform:scale(1.04)}
-.hero-photo::after{content:'';position:absolute;inset:0;background:
-  linear-gradient(90deg,var(--bg) 8%,oklch(0.08 0.014 262/.55) 55%,oklch(0.08 0.014 262/.2) 100%),
-  linear-gradient(to bottom,oklch(0.08 0.014 262/.35) 0%,transparent 40%,var(--bg) 100%)}
-.hero-section .aurora-bg{z-index:0;mix-blend-mode:screen}
-body[data-theme="light"] .hero-photo img{opacity:.22}
-body[data-theme="light"] .hero-photo::after{background:linear-gradient(90deg,var(--bg) 10%,oklch(0.97 0.005 80/.6) 60%,oklch(0.97 0.005 80/.3)),linear-gradient(to bottom,transparent 40%,var(--bg))}
+.hero-photo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;isolation:isolate}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 62%;opacity:.38;filter:grayscale(1) contrast(1.1) brightness(.7) blur(2.5px);transform:scale(1.03)}
+/* brand duotone: the gradient gives the grey photo its hue */
+.hero-photo::before{content:'';position:absolute;inset:0;z-index:1;mix-blend-mode:color;
+  background:linear-gradient(115deg,var(--blue) 0%,oklch(0.5 0.2 275) 55%,var(--orange) 100%)}
+/* keep the name readable: darker on the left, fade into the page at the bottom */
+.hero-photo::after{content:'';position:absolute;inset:0;z-index:2;background:
+  linear-gradient(90deg,oklch(0.08 0.014 262/.9) 0%,oklch(0.08 0.014 262/.6) 40%,oklch(0.08 0.014 262/.55) 58%,oklch(0.08 0.014 262/.85) 100%),
+  linear-gradient(to bottom,oklch(0.08 0.014 262/.45) 0%,transparent 30%,transparent 70%,var(--bg) 100%)}
+body[data-theme="light"] .hero-photo img{opacity:.5;filter:grayscale(1) brightness(1.05)}
+body[data-theme="light"] .hero-photo::after{background:linear-gradient(90deg,var(--bg) 10%,oklch(0.97 0.005 80/.55) 55%,oklch(0.97 0.005 80/.15)),linear-gradient(to bottom,transparent 60%,var(--bg))}
 
 .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;max-width:560px;animation:heroStatsIn .9s var(--ease-out) .9s both}
 .hero-stat{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-radius:var(--radius-md);
@@ -1575,3 +1561,21 @@ html.po-lock{overflow:hidden}
   .po-head{flex-direction:column;align-items:flex-start;gap:14px}
 }
 @media(prefers-reduced-motion:reduce){.po-panel,.project-overlay::backdrop,.hero-stats{animation:none}}
+
+/* ═══════════════════════════════
+   FX LAYERS (assets/js/fx.js)
+═══════════════════════════════ */
+.fx-splash{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none;mix-blend-mode:screen;opacity:.3}
+body[data-theme="light"] .fx-splash{mix-blend-mode:multiply;opacity:.3;filter:invert(1) hue-rotate(180deg)}
+.fx-host{position:relative;isolation:isolate}
+.fx-layer{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.fx-host > :not(.fx-layer){position:relative;z-index:1}
+.cta-box.fx-host > .cta-glow{position:absolute}
+.fx-grain{position:fixed;inset:-50%;z-index:61;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:fxGrain .9s steps(5) infinite}
+.fx-vignette{position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 45%,transparent 60%,oklch(0 0 0/.42) 100%)}
+body[data-theme="light"] .fx-vignette{background:radial-gradient(ellipse 120% 90% at 50% 45%,transparent 65%,oklch(0 0 0/.1) 100%)}
+body[data-theme="light"] .fx-grain{opacity:.06}
+@keyframes fxGrain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
+@media(prefers-reduced-motion:reduce){.fx-grain{animation:none}}
