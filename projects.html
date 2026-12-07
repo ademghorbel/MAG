@@ -22,6 +22,7 @@
 
 <section style="padding-top:64px">
   <div class="container">
+    <div class="tp-filters" id="tp-filters" role="toolbar" aria-label="Filter projects by category"></div>
     <div id="tech-projects-list"></div>
   </div>
 </section>
@@ -46,6 +47,12 @@
 </section>
 
 <footer></footer>
+<dialog id="project-overlay" class="project-overlay" aria-labelledby="po-title">
+  <div class="po-panel">
+    <button type="button" class="po-close" aria-label="Close project">✕</button>
+    <div class="po-body"></div>
+  </div>
+</dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/js/data.js"></script>

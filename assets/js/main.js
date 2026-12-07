@@ -4,6 +4,29 @@
  * Projects page, full about page, active nav state.
  */
 
+/* ─── GLASS ICONS ───────────────────── */
+// Line icons (24px grid) shown inside a frosted glass tile, see .glass-icon in style.css
+const GLASS_ICONS = {
+  study:     '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>',
+  media:     '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+  community: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15 14.3c2.6-.4 4.7 1.2 5.3 4.2"/>',
+  graph:     '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="13" r="2.4"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6.6 7.3l3.7 4M17.5 6.5l-4 4.7M10.3 14.6l-2.8 3M13.8 14.6l2.6 2"/>',
+  vision:    '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  ai:        '<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M10 10h4v4h-4z"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  data:      '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.5"/><path d="M4.5 12v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V12"/>',
+  ml:        '<path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6"/>',
+  design:    '<path d="M12 3l7 7-7 11-7-11z"/><circle cx="12" cy="11" r="1.8"/><path d="M12 3v6.2"/>',
+};
+// Category → icon, used when a project has no "icon" of its own
+const CATEGORY_ICONS = {
+  "Graph ML": "graph", "Computer Vision": "vision", "AI Engineering": "ai",
+  "Data Engineering": "data", "Machine Learning": "ml", "UI/UX Design": "design",
+};
+function glassIcon(name, color = "blue", size = "") {
+  const path = GLASS_ICONS[name] || GLASS_ICONS.ai;
+  return `<span class="glass-icon glass-icon--${color}${size ? " glass-icon--" + size : ""}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
+}
+
 const MAG_Controller = {
 
   _prefix: "",
@@ -104,10 +127,25 @@ const MAG_Controller = {
 
   /* ── HOME ──────────────────────────────── */
   setupHome() {
+    const statsEl = document.getElementById("hero-stats");
+    if (statsEl && MAG_DATA.heroStats) {
+      statsEl.innerHTML = MAG_DATA.heroStats.map(st => {
+        const n = typeof st.count === "string" ? (MAG_DATA[st.count] || []).length : st.count;
+        const value = st.text ? st.text : `<span data-hero-count="${n}">${n}</span>`;
+        return `<div class="hero-stat"><span class="hero-stat-num">${value}</span><span class="hero-stat-label">${st.label}</span></div>`;
+      }).join("");
+      // Count up once the hero has settled (the hero is on screen, so no scroll trigger)
+      if (typeof gsap !== "undefined") statsEl.querySelectorAll("[data-hero-count]").forEach(el => {
+        const o = { v: 0 }; el.textContent = "0";
+        gsap.to(o, { v: +el.dataset.heroCount, duration: 1.6, delay: 1.1, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v); } });
+      });
+    }
+
     const cardsContainer = document.getElementById("overview-cards");
     if (cardsContainer) {
       cardsContainer.innerHTML = MAG_DATA.overviewCards.map(card => `
         <div class="card-hover overview-card" data-reveal-child>
+          ${card.icon ? glassIcon(card.icon, card.color) : ""}
           <div class="card-label">${card.label}</div>
           <div class="card-title">${card.title}</div>
           ${card.sub ? `<div class="card-sub">${card.sub}</div>` : ""}
@@ -368,25 +406,78 @@ const MAG_Controller = {
   setupProjects() {
     const listEl = document.getElementById("tech-projects-list");
     if (!listEl) return;
-    listEl.innerHTML = MAG_DATA.techProjects.map(p => `
-      <div class="tech-project-card card-hover" data-reveal>
-        <div class="tp-header">
-          <div class="tp-head-left">
-            ${p.logo ? `<div class="stack-card-logo"><img src="${p.logo}" alt="${p.title} logo" loading="lazy"></div>` : ""}
-            <div>
-              <div class="tp-category tp-category--${p.color}">${p.category}</div>
-              <div class="tp-title">${p.title}</div>
-              <div class="tp-subtitle">${p.subtitle}</div>
-            </div>
-          </div>
-          <div class="tp-period">${p.period}</div>
+    const projects = MAG_DATA.techProjects;
+    const iconOf = p => p.icon || CATEGORY_ICONS[p.category] || "ai";
+    const links = p => (p.github || p.link || p.extraLinks) ? `<div class="tp-links">${p.link ? `<a class="tp-link" href="${p.link}" target="_blank" rel="noopener noreferrer">View Live ↗</a>` : ""}${p.github ? `<a class="tp-link" href="${p.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ""}${(p.extraLinks || []).map(l => `<a class="tp-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join("")}</div>` : "";
+
+    // Filter pills, one per category, in order of first appearance
+    const cats = [...new Set(projects.map(p => p.category))];
+    const filterEl = document.getElementById("tp-filters");
+    if (filterEl) {
+      filterEl.innerHTML = ["All", ...cats].map((c, i) => `<button type="button" class="tp-filter${i ? "" : " active"}" data-cat="${c}">${c}<span>${i ? projects.filter(p => p.category === c).length : projects.length}</span></button>`).join("");
+      filterEl.addEventListener("click", e => {
+        const btn = e.target.closest(".tp-filter");
+        if (!btn) return;
+        filterEl.querySelectorAll(".tp-filter").forEach(b => b.classList.toggle("active", b === btn));
+        const cat = btn.dataset.cat;
+        listEl.querySelectorAll(".tp-card").forEach(card => {
+          const show = cat === "All" || card.dataset.cat === cat;
+          card.hidden = !show;
+          if (show && typeof gsap !== "undefined") gsap.fromTo(card, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" });
+        });
+      });
+    }
+
+    listEl.classList.add("tp-grid");
+    listEl.innerHTML = projects.map((p, i) => `
+      <button type="button" class="tp-card card-hover" data-cat="${p.category}" data-index="${i}" data-reveal aria-haspopup="dialog">
+        <div class="tp-card-top">
+          ${glassIcon(iconOf(p), p.color)}
+          <span class="tp-period">${p.period}</span>
         </div>
+        <div class="tp-category tp-category--${p.color}">${p.category}</div>
+        <div class="tp-title">${p.title}</div>
+        <div class="tp-subtitle">${p.subtitle}</div>
         <div class="tp-client">${p.client}</div>
-        <p class="tp-desc">${p.description}</p>
-          <div class="project-tags" style="margin-top:16px">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
-        ${p.github || p.link || p.extraLinks ? `<div class="tp-links">${p.link ? `<a class="tp-link" href="${p.link}" target="_blank" rel="noopener noreferrer">View Live ↗</a>` : ""}${p.github ? `<a class="tp-link" href="${p.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ""}${(p.extraLinks || []).map(l => `<a class="tp-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join("")}</div>` : ""}
-      </div>
+        <div class="project-tags">${p.tags.slice(0, 4).map(t => `<span class="tag">${t}</span>`).join("")}${p.tags.length > 4 ? `<span class="tag tag--more">+${p.tags.length - 4}</span>` : ""}</div>
+        <span class="tp-open">Open <span aria-hidden="true">↗</span></span>
+      </button>
     `).join("");
+
+    // Overlay: full write-up of one project
+    const dlg = document.getElementById("project-overlay");
+    if (!dlg) return;
+    const body = dlg.querySelector(".po-body");
+    const open = i => {
+      const p = projects[i];
+      body.innerHTML = `
+        <div class="po-head">
+          ${p.logo ? `<div class="stack-card-logo"><img src="${p.logo}" alt="${p.title} logo"></div>` : glassIcon(iconOf(p), p.color, "lg")}
+          <div>
+            <div class="tp-category tp-category--${p.color}">${p.category}</div>
+            <h2 class="po-title" id="po-title">${p.title}</h2>
+            <div class="tp-subtitle">${p.subtitle}</div>
+          </div>
+        </div>
+        <div class="po-meta"><span class="tp-client">${p.client}</span><span class="tp-period">${p.period}</span></div>
+        <p class="tp-desc">${p.description}</p>
+        <div class="project-tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        ${links(p)}`;
+      dlg.showModal();
+      document.documentElement.classList.add("po-lock");
+    };
+    listEl.addEventListener("click", e => {
+      const card = e.target.closest(".tp-card");
+      if (card) open(+card.dataset.index);
+    });
+    const close = () => {
+      dlg.classList.add("closing");
+      setTimeout(() => { dlg.classList.remove("closing"); dlg.close(); }, 220);
+    };
+    dlg.querySelector(".po-close").addEventListener("click", close);
+    dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+    dlg.addEventListener("cancel", e => { e.preventDefault(); close(); });
+    dlg.addEventListener("close", () => document.documentElement.classList.remove("po-lock"));
   },
 
   /* ── CONTACT ───────────────────────────── */

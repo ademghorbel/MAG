@@ -416,13 +416,23 @@ const MAG_DATA = {
     },
   ],
 
+  // Hero stats: "count" can be a number or the name of a list in MAG_DATA to count
+  heroStats: [
+    { count: "events", label: "Event identities" },
+    { count: "techProjects", label: "Tech projects" },
+    { count: 3, label: "Internships" },
+    { text: "2027", label: "Graduating" },
+  ],
+
   overviewCards: [
     {
+      icon: "study", color: "blue",
       label: "Currently Studying", title: "ENET'Com Sfax", sub: "Data Engineering & AI Systems",
       badge: "Final Year", badgeColor: "blue"
     },
-    { label: "Part-time Role", title: "Starwaves", sub: "Media Manager", badge: "Active", badgeColor: "blue" },
+    { icon: "media", color: "orange", label: "Part-time Role", title: "Starwaves", sub: "Media Manager", badge: "Active", badgeColor: "blue" },
     {
+      icon: "community", color: "blue",
       label: "Volunteering", title: "IEEE ENETCOM SB", sub: "Graphic Designer · Media & Comm.",
       badge: "Volunteer", badgeColor: "orange"
     }
