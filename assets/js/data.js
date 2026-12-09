@@ -137,7 +137,8 @@ const MAG_DATA = {
       id: "bitcoin-gml", title: "Bitcoin GML", subtitle: "Illicit Transaction Detection with Graph ML",
       client: "Academic Project · ENET'Com Sfax · Team of two", period: "Nov 2026 to Dec 2026", category: "Graph ML", color: "blue",
       description: "Classifying illicit transactions on the Elliptic dataset (203,769 Bitcoin transactions, 49 time steps) with a strict time split: learn on the past, test on the future. Compared centralities, DeepWalk and node2vec, GCN, GraphSAGE and GAT, hybrids and label propagation. A Random Forest on neighbour-averaged features reaches an illicit F1 of 0.827, against 0.690 for the best GNN. Includes a study of the drop after a dark market shutdown and an interactive 3D view of the graph.",
-      tags: ["PyTorch Geometric", "NetworkX", "scikit-learn", "Three.js", "Python"]
+      tags: ["PyTorch Geometric", "NetworkX", "scikit-learn", "Three.js", "Python"],
+      github: "https://github.com/ademghorbel/bitcoin-gml"
     },
     {
       id: "fall-detection", title: "Fall Detection", subtitle: "Skeleton-Based Detection from Video",
@@ -150,7 +151,8 @@ const MAG_DATA = {
       id: "talentmatch-ai", title: "TalentMatch AI", subtitle: "Recruitment Copilot (in progress)",
       client: "Academic Project · ENET'Com Sfax · Team of two", period: "Nov 2026 to present", category: "AI Engineering", color: "blue",
       description: "A two-sided recruitment copilot, in progress. Done so far: the benchmark for the CV profiler, which extracts skills and links them to the ESCO taxonomy. On the SkillSpan test set, JobBERT (loose F1 0.798 over 3 seeds) matches DeBERTa-v3 (0.800) with a steadier score and a shorter training time.",
-      tags: ["NLP", "Transformers", "ESCO", "Python"]
+      tags: ["NLP", "Transformers", "ESCO", "Python"],
+      github: "https://github.com/MahranAmor/Ai-Talent-Match"
     },
     {
       id: "docagent", title: "DocAgent", subtitle: "Agentic Multimodal RAG for Technical Manuals",
