@@ -180,6 +180,13 @@ const MAG_DATA = {
       github: "https://github.com/ademghorbel/VoltWise"
     },
     {
+      id: "olivesoft-monitoring", kind: "Internship", title: "Integration Flow Monitoring", subtitle: "Automated Boomi Monitoring with n8n",
+      client: "OliveSoft · AI Automation Internship", period: "Jun 2026 to Aug 2026", category: "Automation", icon: "data", color: "orange",
+      logo: "assets/images/logos/OliveSoft.webp",
+      description: "A daily n8n automation that monitors 22 Boomi integration flows for a live client, cutting manual review by up to two hours per day. Pulled 27,897 execution records across 34 processes through the Boomi API and traced recurring failures to three processes hitting one shared SFTP host in the same second. Sends automatic HTML/PDF reports, validated against six ground-truth checks.",
+      tags: ["n8n", "Boomi", "REST APIs", "SFTP", "Workflow Automation"]
+    },
+    {
       id: "talan-ai", kind: "Internship", title: "Legacy System Modernisation", subtitle: "Multi-Agent AI Pipeline",
       client: "TALAN Tunisia · AI Internship", period: "Jul 2025 – Aug 2025", category: "AI Engineering", color: "blue",
       logo: "assets/images/logos/TALAN.webp",
