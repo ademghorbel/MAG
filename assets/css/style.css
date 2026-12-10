@@ -1579,3 +1579,14 @@ body[data-theme="light"] .fx-vignette{background:radial-gradient(ellipse 120% 90
 body[data-theme="light"] .fx-grain{opacity:.06}
 @keyframes fxGrain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
 @media(prefers-reduced-motion:reduce){.fx-grain{animation:none}}
+
+/* Project kind + status badges */
+.tp-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.tp-badges .tp-category{margin-bottom:0}
+.tp-status{font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:var(--radius-pill);display:inline-flex;align-items:center;gap:6px}
+.tp-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tp-status--live{color:oklch(.82 .17 145);background:oklch(.82 .17 145/.12)}
+.tp-status--live::before{animation:tpPulse 1.6s ease-in-out infinite}
+.tp-status--warn{color:oklch(.8 .15 75);background:oklch(.8 .15 75/.12)}
+.tp-kind{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
+@keyframes tpPulse{50%{opacity:.3}}

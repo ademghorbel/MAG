@@ -410,11 +410,13 @@ const MAG_Controller = {
     const iconOf = p => p.icon || CATEGORY_ICONS[p.category] || "ai";
     const links = p => (p.github || p.link || p.extraLinks) ? `<div class="tp-links">${p.link ? `<a class="tp-link" href="${p.link}" target="_blank" rel="noopener noreferrer">View Live ↗</a>` : ""}${p.github ? `<a class="tp-link" href="${p.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ""}${(p.extraLinks || []).map(l => `<a class="tp-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join("")}</div>` : "";
 
-    // Filter pills, one per category, in order of first appearance
-    const cats = [...new Set(projects.map(p => p.category))];
+    // Filter pills, one per project kind (Academic, Personal, Internship)
+    const order = ["Academic", "Personal", "Internship"];
+    const cats = [...new Set(projects.map(p => p.kind))].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    const statusBadge = p => p.status ? `<span class="tp-status tp-status--${p.statusTone || "live"}">${p.status}</span>` : "";
     const filterEl = document.getElementById("tp-filters");
     if (filterEl) {
-      filterEl.innerHTML = ["All", ...cats].map((c, i) => `<button type="button" class="tp-filter${i ? "" : " active"}" data-cat="${c}">${c}<span>${i ? projects.filter(p => p.category === c).length : projects.length}</span></button>`).join("");
+      filterEl.innerHTML = ["All", ...cats].map((c, i) => `<button type="button" class="tp-filter${i ? "" : " active"}" data-cat="${c}">${c}<span>${i ? projects.filter(p => p.kind === c).length : projects.length}</span></button>`).join("");
       filterEl.addEventListener("click", e => {
         const btn = e.target.closest(".tp-filter");
         if (!btn) return;
@@ -430,12 +432,12 @@ const MAG_Controller = {
 
     listEl.classList.add("tp-grid");
     listEl.innerHTML = projects.map((p, i) => `
-      <button type="button" class="tp-card card-hover" data-cat="${p.category}" data-index="${i}" data-reveal aria-haspopup="dialog">
+      <button type="button" class="tp-card card-hover" data-cat="${p.kind}" data-index="${i}" data-reveal aria-haspopup="dialog">
         <div class="tp-card-top">
           ${glassIcon(iconOf(p), p.color)}
           <span class="tp-period">${p.period}</span>
         </div>
-        <div class="tp-category tp-category--${p.color}">${p.category}</div>
+        <div class="tp-badges"><div class="tp-category tp-category--${p.color}">${p.category}</div>${statusBadge(p)}</div>
         <div class="tp-title">${p.title}</div>
         <div class="tp-subtitle">${p.subtitle}</div>
         <div class="tp-client">${p.client}</div>
@@ -454,12 +456,12 @@ const MAG_Controller = {
         <div class="po-head">
           ${p.logo ? `<div class="stack-card-logo"><img src="${p.logo}" alt="${p.title} logo"></div>` : glassIcon(iconOf(p), p.color, "lg")}
           <div>
-            <div class="tp-category tp-category--${p.color}">${p.category}</div>
+            <div class="tp-badges"><div class="tp-category tp-category--${p.color}">${p.category}</div>${statusBadge(p)}</div>
             <h2 class="po-title" id="po-title">${p.title}</h2>
             <div class="tp-subtitle">${p.subtitle}</div>
           </div>
         </div>
-        <div class="po-meta"><span class="tp-client">${p.client}</span><span class="tp-period">${p.period}</span></div>
+        <div class="po-meta"><span class="tp-kind">${p.kind}</span><span class="tp-client">${p.client}</span><span class="tp-period">${p.period}</span></div>
         <p class="tp-desc">${p.description}</p>
         <div class="project-tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
         ${links(p)}`;

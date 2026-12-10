@@ -134,43 +134,45 @@ const MAG_DATA = {
 
   techProjects: [
     {
-      id: "bitcoin-gml", title: "Bitcoin GML", subtitle: "Illicit Transaction Detection with Graph ML",
+      id: "bitcoin-gml", kind: "Academic", title: "Bitcoin GML", subtitle: "Illicit Transaction Detection with Graph ML",
       client: "Academic Project · ENET'Com Sfax · Team of two", period: "Nov 2026 to Dec 2026", category: "Graph ML", color: "blue",
       description: "Classifying illicit transactions on the Elliptic dataset (203,769 Bitcoin transactions, 49 time steps) with a strict time split: learn on the past, test on the future. Compared centralities, DeepWalk and node2vec, GCN, GraphSAGE and GAT, hybrids and label propagation. A Random Forest on neighbour-averaged features reaches an illicit F1 of 0.827, against 0.690 for the best GNN. Includes a study of the drop after a dark market shutdown and an interactive 3D view of the graph.",
       tags: ["PyTorch Geometric", "NetworkX", "scikit-learn", "Three.js", "Python"],
       github: "https://github.com/ademghorbel/bitcoin-gml"
     },
     {
-      id: "fall-detection", title: "Fall Detection", subtitle: "Skeleton-Based Detection from Video",
+      id: "fall-detection", kind: "Academic", title: "Fall Detection", subtitle: "Skeleton-Based Detection from Video",
       client: "Academic Project · ENET'Com Sfax · Team of two", period: "Nov 2026", category: "Computer Vision", color: "orange",
       description: "Detecting falls from MediaPipe skeletons. The team's final LSTM model, trained on 330 videos from three datasets, reaches 92% video accuracy: 143 of 159 falls caught in time, 13 false alarms on 171 daily activity videos. My part includes the rule-based baseline and the live version, which adds person tracking, a 3D posture check and a rotated-image retry around the model without retraining it.",
       tags: ["MediaPipe", "PyTorch", "LSTM", "OpenCV", "Python"],
       github: "https://github.com/MahranAmor/UR-Fall-Detection"
     },
     {
-      id: "talentmatch-ai", title: "TalentMatch AI", subtitle: "Recruitment Copilot (in progress)",
+      id: "talentmatch-ai", kind: "Academic", status: "Under maintenance", statusTone: "warn", title: "TalentMatch AI", subtitle: "Recruitment Copilot",
+      logo: "assets/images/logos/talentmatch.svg",
       client: "Academic Project · ENET'Com Sfax · Team of two", period: "Nov 2026 to present", category: "AI Engineering", color: "blue",
-      description: "A two-sided recruitment copilot, in progress. Done so far: the benchmark for the CV profiler, which extracts skills and links them to the ESCO taxonomy. On the SkillSpan test set, JobBERT (loose F1 0.798 over 3 seeds) matches DeBERTa-v3 (0.800) with a steadier score and a shorter training time.",
+      description: "A two-sided recruitment copilot, currently under maintenance while the concepts are reworked. Done so far: the benchmark for the CV profiler, which extracts skills and links them to the ESCO taxonomy. On the SkillSpan test set, JobBERT (loose F1 0.798 over 3 seeds) matches DeBERTa-v3 (0.800) with a steadier score and a shorter training time.",
       tags: ["NLP", "Transformers", "ESCO", "Python"],
       github: "https://github.com/MahranAmor/Ai-Talent-Match"
     },
     {
-      id: "docagent", title: "DocAgent", subtitle: "Agentic Multimodal RAG for Technical Manuals",
-      client: "Personal Project", period: "Oct 2026 – Dec 2026", category: "AI Engineering", color: "orange",
+      id: "docagent", kind: "Personal", status: "In progress · current version v4", statusTone: "live", title: "DocAgent", subtitle: "Agentic Multimodal RAG for Technical Manuals",
+      logo: "assets/images/logos/docagent.webp",
+      client: "Personal Project", period: "Oct 2026 to present", category: "AI Engineering", color: "orange",
       description: "When a machine raises an alert, DocAgent reads the equipment's manuals (text, tables and diagrams) and returns a sourced diagnosis with links to the exact pages, on open-weight models (Qwen2.5-VL-7B, 4-bit). Benchmarked against text RAG, direct VLM and ColQwen page-image RAG on 184 questions: 63.6% vs 59.2% for the best baseline, 78% on whole-corpus search over 27 manuals and 88% on in-house drive-manual questions. The demo answers known fault codes instantly from a 346-code catalog built from the manuals' fault tables.",
       tags: ["LangGraph", "ColQwen", "Qwen2.5-VL", "FAISS", "Gradio", "Python"],
       github: "https://github.com/ademghorbel/DocAgent",
       extraLinks: [{ label: "Live Demo", url: "https://huggingface.co/spaces/Adamghorbel/DocAgent" }]
     },
     {
-      id: "smart-manager", title: "Smart Manager", subtitle: "Industrial Data Lakehouse Platform",
+      id: "smart-manager", kind: "Academic", title: "Smart Manager", subtitle: "Industrial Data Lakehouse Platform",
       client: "MOMSoft · End of Year Project (PFA)", period: "Nov 2025 – Apr 2026", category: "Data Engineering", color: "blue",
       logo: "assets/images/logos/Momsoft.webp",
       description: "Designed a Medallion Data Lakehouse (Bronze/Silver/Gold) integrating heterogeneous industrial sources: IoT, PLCs, ERP, HR. Implemented Data Vault 2.0 (Hubs, Links, Satellites) for full temporal traceability and auditability. The proof of concept went into production in 2026 with several industrial clients.",
       tags: ["Data Vault 2.0", "ETL", "Data Lakehouse", "SQL", "Python", "Figma"]
     },
     {
-      id: "voltwise", title: "Voltwise", subtitle: "Photovoltaic Energy Prediction",
+      id: "voltwise", kind: "Personal", title: "Voltwise", subtitle: "Photovoltaic Energy Prediction",
       client: "IEEE TSYP 13 · PES & YP & Spectra Challenge", period: "Oct 2025 – Dec 2025", category: "Machine Learning", color: "orange",
       logo: "assets/images/logos/voltwise.webp",
       description: "Trained an XGBoost model forecasting solar output from live weather API data (R² = 0.77, MAE = 0.26 kW). Added an LLM agent turning forecasts into CHARGE, DISCHARGE or MAINTAIN decisions, with a Streamlit dashboard. Ranked 4th at the IEEE TSYP 13 technical challenge.",
@@ -178,7 +180,7 @@ const MAG_DATA = {
       github: "https://github.com/ademghorbel/VoltWise"
     },
     {
-      id: "talan-ai", title: "Legacy System Modernisation", subtitle: "Multi-Agent AI Pipeline",
+      id: "talan-ai", kind: "Internship", title: "Legacy System Modernisation", subtitle: "Multi-Agent AI Pipeline",
       client: "TALAN Tunisia · AI Internship", period: "Jul 2025 – Aug 2025", category: "AI Engineering", color: "blue",
       logo: "assets/images/logos/TALAN.webp",
       description: "Team-built multi-agent pipeline that routes legacy code to COBOL, VB6, Fortran and generic agents. My part: the structured analyser and the module aggregation agent that groups files into business modules, plus shared work on agent-to-agent (A2A) communication. Continued as LegacyLens, adding Mermaid architecture and class diagrams, a code chatbot and a Streamlit UI.",
@@ -186,7 +188,7 @@ const MAG_DATA = {
       github: "https://github.com/ademghorbel/LegacyLens"
     },
     {
-      id: "enetcomdocs", title: "ENETCOMDocs", subtitle: "UX/UI Designer",
+      id: "enetcomdocs", kind: "Personal", title: "ENETCOMDocs", subtitle: "UX/UI Designer",
       client: "ENETCOM Community", period: "Sep 2025", category: "UI/UX Design", color: "blue",
       logo: "assets/images/logos/enetdocs.webp",
       description: "UX/UI design for the ENETCOMDocs document management platform for the ENETCOM community: wireframes and final UI delivery.",
