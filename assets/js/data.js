@@ -510,15 +510,14 @@ const MAG_DATA = {
   ],
 
   videos: [
+    { url: "https://drive.google.com/file/d/1HaEgeL2boyOodpPa7EdSDP1DrHdbXhod/preview", thumb: "https://drive.google.com/thumbnail?id=1HaEgeL2boyOodpPa7EdSDP1DrHdbXhod&sz=w640", title: "TSYP Hype", client: "Promotional Video", tags: ["Promo", "Motion Design"] },
+    { url: "https://drive.google.com/file/d/19bI_fEP78uOfF8ZzUeNVD6-9aiFQRr-n/preview", thumb: "https://drive.google.com/thumbnail?id=19bI_fEP78uOfF8ZzUeNVD6-9aiFQRr-n&sz=w640", title: "IEEE IES-PES ENET'Com SB Joint Chapter Activities 2026", client: "Promotional Video", tags: ["Promo", "Premiere Pro"] },
+    { url: "https://drive.google.com/file/d/1w4mlsH_tajJ0PpowEAPxIudIpqVpmr9g/preview", thumb: "https://drive.google.com/thumbnail?id=1w4mlsH_tajJ0PpowEAPxIudIpqVpmr9g&sz=w640", title: "SDC Promo", client: "Promotional Video", tags: ["Promo", "Premiere Pro"] },
     { url: "https://drive.google.com/file/d/1ydgfbJj7zl5ZrQDiMbht0XobijWAmduV/preview", thumb: "https://drive.google.com/thumbnail?id=1ydgfbJj7zl5ZrQDiMbht0XobijWAmduV&sz=w640", title: "TECH4HEALTH Recap", client: "Event Recap", tags: ["Video Editing", "Premiere Pro"] },
     { url: "https://drive.google.com/file/d/1mxPif_JIER49Oa265Fdnqmo6K0nmuaVI/preview", thumb: "https://drive.google.com/thumbnail?id=1mxPif_JIER49Oa265Fdnqmo6K0nmuaVI&sz=w640", title: "IEEE PES TGM 8.0", client: "Event Proposal", tags: ["Proposal", "Motion Design"] },
     { url: "https://drive.google.com/file/d/1nVDewHvj6ix3MvxV9Jm38t9e90S4qd2u/preview", thumb: "https://drive.google.com/thumbnail?id=1nVDewHvj6ix3MvxV9Jm38t9e90S4qd2u&sz=w640", title: "IEEE IES DAY 2025", client: "Event Highlights", tags: ["Video Editing", "Motion Graphics"] },
     { url: "https://drive.google.com/file/d/1_oW45LDKr6ibnwyZWZ6V5LeGJ75KdBug/preview", thumb: "https://drive.google.com/thumbnail?id=1_oW45LDKr6ibnwyZWZ6V5LeGJ75KdBug&sz=w640", title: "IEEE IES-PES ENET'Com SB Joint Chapter Activities 2025", client: "Yearly Review", tags: ["Video Editing", "After Effects"] },
     { url: "https://drive.google.com/file/d/1D54u9l6M8chlNnSves7sFiaZx7yWZEKl/preview", thumb: "https://drive.google.com/thumbnail?id=1D54u9l6M8chlNnSves7sFiaZx7yWZEKl&sz=w640", title: "IEEE PES TGM 7.0", client: "Event Proposal", tags: ["Proposal", "Motion Design"] },
-    { url: "https://drive.google.com/file/d/1DbpbMpsLc5QstJJUE_GY6wdYxJztsj3v/preview", thumb: "https://drive.google.com/thumbnail?id=1DbpbMpsLc5QstJJUE_GY6wdYxJztsj3v&sz=w640", title: "IEEE PES TGM 6.0", client: "Promotional Video", tags: ["Promo", "Premiere Pro"] },
-    { url: "https://drive.google.com/file/d/11XdGChTeCN8Z0Skh67q0n2MHWM8WEJza/preview", thumb: "https://drive.google.com/thumbnail?id=11XdGChTeCN8Z0Skh67q0n2MHWM8WEJza&sz=w640", title: "IEEE PES TGM 6.0 Promotion", client: "Promotional Video 2", tags: ["Promo", "Premiere Pro"] },
-    { url: "https://drive.google.com/file/d/1694ga9MwP5-eY9wfwhjLsPHsdaTKot1v/preview", thumb: "https://drive.google.com/thumbnail?id=1694ga9MwP5-eY9wfwhjLsPHsdaTKot1v&sz=w640", title: "IEEE IASTAM 6.0 Proposal", client: "Event Proposal", tags: ["Proposal", "Motion Design"] },
-    { url: "https://drive.google.com/file/d/1UsV17svisxxL0-hJ1t-5NeFo8Ce6_mgh/preview", thumb: "https://drive.google.com/thumbnail?id=1UsV17svisxxL0-hJ1t-5NeFo8Ce6_mgh&sz=w640", title: "AI Bootcamp", client: "Event Promotion", tags: ["Video", "Promotion"] },
     { url: "https://drive.google.com/file/d/1ZZ2nkuSa535vvKDpBxhgFDn6yqL_uj6C/preview", thumb: "https://drive.google.com/thumbnail?id=1ZZ2nkuSa535vvKDpBxhgFDn6yqL_uj6C&sz=w640", title: "Palestine Support", client: "Awareness Campaign", tags: ["Awareness", "Motion Graphics"] }
   ]
 
