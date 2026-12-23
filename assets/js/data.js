@@ -99,35 +99,68 @@ const MAG_DATA = {
     "Medallion Architecture", "XGBoost / ML", "SQL", "Streamlit", "Selenium / BeautifulSoup", "API Integration"],
 
   designWork: [
+  {
+    id: "vesuvio",
+    title: "Vesuvio Caffè Brand Identity",
+    client: "Vesuvio Caffè",
+    sections: [
+      { label: "Logo", images: ["assets/images/work/vesuvio/logo.webp", "assets/images/work/vesuvio/profile.webp"] },
+      { label: "Colours", images: ["assets/images/work/vesuvio/colours.webp"] },
+      { label: "Elements", images: ["assets/images/work/vesuvio/elements.webp"] },
+      { label: "Social media", images: ["assets/images/work/vesuvio/cover.webp", "assets/images/work/vesuvio/teaser-1.webp", "assets/images/work/vesuvio/teaser-2.webp"] }
+    ],
+    logo: "assets/images/logos/Vesuvio.webp",
+    description: "Identity for an espresso brand linking Naples and Tunisia: a volcano mark, a warm dark palette, brand guidelines and launch visuals.",
+    tags: ["Brand Identity", "Logo Design", "Brand Guidelines", "Social Media"],
+    link: "#",
+    images: [
+      "assets/images/work/vesuvio/logo.webp",
+      "assets/images/work/vesuvio/colours.webp",
+      "assets/images/work/vesuvio/elements.webp",
+      "assets/images/work/vesuvio/cover.webp",
+      "assets/images/work/vesuvio/teaser-1.webp",
+      "assets/images/work/vesuvio/teaser-2.webp",
+      "assets/images/work/vesuvio/profile.webp"
+    ]
+  },
+  {
+    id: "carthage",
+    title: "Carthage Caffè Brand Identity",
+    client: "Carthage Caffè",
+    logo: "assets/images/logos/Carthage.webp",
+    sections: [
+      { label: "Logo", images: ["assets/images/work/carthage/concept.webp", "assets/images/work/carthage/lockups.webp", "assets/images/work/carthage/profile.webp"] },
+      { label: "Colours", images: ["assets/images/work/carthage/colours.webp"] },
+      { label: "Elements", images: ["assets/images/work/carthage/heritage.webp", "assets/images/work/carthage/patterns.webp"] },
+      { label: "Social media", images: ["assets/images/work/carthage/cover.webp", "assets/images/work/carthage/launch.webp"] }
+    ],
+    description: "Identity for a Tunisian coffee brand rooted in Punic heritage: a mark built on the sign of Tanit, Arabic and French lockups, brand guidelines and launch visuals.",
+    tags: ["Brand Identity", "Logo Design", "Brand Guidelines", "Social Media"],
+    link: "#",
+    images: [
+      "assets/images/work/carthage/concept.webp",
+      "assets/images/work/carthage/lockups.webp",
+      "assets/images/work/carthage/colours.webp",
+      "assets/images/work/carthage/heritage.webp",
+      "assets/images/work/carthage/patterns.webp",
+      "assets/images/work/carthage/cover.webp",
+      "assets/images/work/carthage/launch.webp",
+      "assets/images/work/carthage/profile.webp"
+    ]
+  },
     {
       id: "forsataw", title: "ForsaTaw", client: "Dksoft · UI/UX Internship",
       logo: "assets/images/logos/forsataw.webp",
+      sections: [
+        { label: "Identity", images: ["assets/images/work/forsataw/Visual Identity_updated.webp"] },
+        { label: "Social media", images: ["assets/images/work/forsataw/pdc forsa taw final.webp", "assets/images/work/forsataw/first post.webp"] }
+      ],
       description: "Full visual identity redesign for the ForsaTaw mobile application: Figma UI kits, brand guidelines, and component systems.",
       tags: ["Branding", "UI/UX", "Figma", "Mobile App"], link: "https://forsataw.tn/",
       images: [
         "assets/images/work/forsataw/Visual Identity_updated.webp",
         "assets/images/work/forsataw/pdc forsa taw final.webp",
         "assets/images/work/forsataw/first post.webp"
-      ]
-    },
-    {
-      id: "itech-university", title: "Itech University", client: "Dksoft · UI/UX Internship",
-      logo: "assets/images/logos/ItechUni.webp",
-      description: "Complete visual identity and web portal redesign for Itech University: responsive design, component library, and brand systems.",
-      tags: ["Web Design", "UI/UX", "Figma", "Branding"], link: "https://www.itech-university.tn/",
-      images: []
-    },
-    {
-      id: "ska-food", title: "Ska Food Restaurant", client: "Ska · Branding Project",
-      logo: "assets/images/logos/SkaFood.webp",
-      description: "Complete visual identity system including logo design, menu design, and brand guidelines for Ska Food Restaurant.",
-      tags: ["Logo Design", "Menu Design", "Branding", "Print"], link: "#",
-      images: [
-        "assets/images/work/ska-food/1780400965842.webp",
-        "assets/images/work/ska-food/1780401004401.webp",
-        "assets/images/work/ska-food/1780401029773.webp",
-        "assets/images/work/ska-food/Black Logo.webp",
-        "assets/images/work/ska-food/White Logo.webp"
       ]
     },
   ],
