@@ -485,6 +485,9 @@ const MAG_DATA = {
   ],
 
   artworks: [
+    { image: "assets/images/artworks/Exemplary SB Award 2026.webp", title: "IEEE Regional Exemplary Student Branch Award 2026", year: "IEEE ENETCOM SB" },
+    { image: "assets/images/artworks/SB Elections Infosession.webp", title: "SB Elections Infosession", year: "IEEE ENETCOM SB" },
+    { image: "assets/images/artworks/Darrel Chong Tech4Health.webp", title: "Darrel Chong Award: Tech4Health Bronze", year: "IEEE ENETCOM SB" },
     { image: "assets/images/artworks/IEEE Day Vote Now.webp", title: "IEEE Day 2026: Vote for Us", year: "IEEE ENETCOM SB" },
     { image: "assets/images/artworks/1st Session Benefits.webp", title: "1st Session Benefits", year: "IEEE IES Tunisia Section Chapter-PES" },
     { image: "assets/images/artworks/2nd Session Benefits.webp", title: "2nd Session Benefits", year: "IEEE IES Tunisia Section Chapter-PES" },
