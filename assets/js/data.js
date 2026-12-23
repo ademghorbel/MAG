@@ -500,6 +500,7 @@ const MAG_DATA = {
   // Group photos band on the home page. Hidden while this list is empty.
   // One entry per photo: { src: "assets/images/crew/name.webp", alt: "CSTAM 3.0 media team" }
   crew: [
+    { src: "assets/images/crew/teams-build-dreams-2026.webp", alt: "Teams Build Dreams 2026 group photo" },
     { src: "assets/images/crew/opening-ceremony-2026.webp", alt: "IEEE ENET'Com Opening Ceremony 2026 group photo" },
     { src: "assets/images/crew/ieee-day.webp", alt: "Happy IEEE Day group photo" },
     { src: "assets/images/crew/electrospark.webp", alt: "ElectroSpark group photo" },
